@@ -1,0 +1,16 @@
+# Xcode
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.xccheckout
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# XcodeGen cache (project is committed; regenerate with xcodegen)
+# Lex.xcodeproj is generated — keep committed for convenience
+
+# Firebase (add locally; do not commit if it contains secrets)
+GoogleService-Info.plist

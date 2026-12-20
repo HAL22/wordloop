@@ -1,0 +1,96 @@
+name: Lex
+options:
+  bundleIdPrefix: com.falteinstudio
+  deploymentTarget:
+    iOS: "18.0"
+packages:
+  Firebase:
+    url: https://github.com/firebase/firebase-ios-sdk
+    from: 11.15.0
+  GoogleSignIn:
+    url: https://github.com/google/GoogleSignIn-iOS
+    from: 8.0.0
+settings:
+  base:
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  Lex:
+    type: application
+    platform: iOS
+    sources:
+      - path: Lex
+        excludes:
+          - "**/*.entitlements"
+      - path: Shared
+    dependencies:
+      - package: Firebase
+        product: FirebaseAuth
+      - package: Firebase
+        product: FirebaseCore
+      - package: Firebase
+        product: FirebaseMessaging
+      - package: GoogleSignIn
+        product: GoogleSignIn
+      - target: LexShare
+        embed: true
+        codeSign: true
+    info:
+      path: Lex/Info.plist
+      properties:
+        UILaunchScreen: {}
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        GIDClientID: 617514678877-kcptfr6opj3flp46tkddq6s0jutbkmeb.apps.googleusercontent.com
+        CFBundleURLTypes:
+          - CFBundleTypeRole: Editor
+            CFBundleURLSchemes:
+              - com.googleusercontent.apps.617514678877-kcptfr6opj3flp46tkddq6s0jutbkmeb
+          - CFBundleTypeRole: Editor
+            CFBundleURLSchemes:
+              - wordloop
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.falteinstudio.wordloop
+        PRODUCT_NAME: Lex
+        INFOPLIST_KEY_CFBundleDisplayName: Lex
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: 3UTQM4DSDC
+      configs:
+        Debug:
+          CODE_SIGN_ENTITLEMENTS: Lex/Lex.entitlements
+        Release:
+          CODE_SIGN_ENTITLEMENTS: Lex/LexRelease.entitlements
+  LexShare:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: LexShare
+        excludes:
+          - "**/*.entitlements"
+          - Info.plist
+      - path: Shared
+    info:
+      path: LexShare/Info.plist
+      properties:
+        CFBundleDisplayName: Lex
+        LSApplicationQueriesSchemes:
+          - wordloop
+        NSExtension:
+          NSExtensionAttributes:
+            NSExtensionActivationRule: 'SUBQUERY(extensionItems, $extensionItem, SUBQUERY($extensionItem.attachments, $attachment, ANY $attachment.registeredTypeIdentifiers UTI-CONFORMS-TO "public.plain-text" OR ANY $attachment.registeredTypeIdentifiers UTI-CONFORMS-TO "public.text" OR ANY $attachment.registeredTypeIdentifiers UTI-CONFORMS-TO "public.url").@count >= 1).@count >= 1'
+          NSExtensionPointIdentifier: com.apple.share-services
+          NSExtensionPrincipalClass: ShareViewController
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.falteinstudio.wordloop.share
+        CODE_SIGN_ENTITLEMENTS: LexShare/LexShare.entitlements
+        PRODUCT_NAME: LexShare
+        INFOPLIST_KEY_CFBundleDisplayName: Lex
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: 3UTQM4DSDC
+        APPLICATION_EXTENSION_API_ONLY: YES

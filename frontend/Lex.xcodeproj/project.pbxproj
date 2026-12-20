@@ -1,0 +1,827 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0B0784A7F451D53D672F8040 /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1D91EBE6970806A156BE638 /* MainTabView.swift */; };
+		17719F3ADD4EAF77799ED098 /* FirebaseBootstrap.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AA35F56E837D5D76AC28C5C /* FirebaseBootstrap.swift */; };
+		1873506A6323ADDEEBA6C1BF /* InsightsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 716859DFC78094454ADA02C0 /* InsightsView.swift */; };
+		1F708DB0D0C30660486876E5 /* MockData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28DA5DB1A39A3A923B6C6F94 /* MockData.swift */; };
+		22E89801FB60456F9B367926 /* LexApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1828647A4CDEF7EC33208DF6 /* LexApp.swift */; };
+		33973D9EAA58B74822C17791 /* MiniStatCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A61A4C084510C25BAF4B4049 /* MiniStatCard.swift */; };
+		388D6F155E3CD3E9E6AE2913 /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8E9D213479105446D015FB3 /* ShareViewController.swift */; };
+		3BD6E17CCE398D46693F6272 /* LexShare.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = D1BAF5800B5B267960322A83 /* LexShare.appex */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		3F89556D81BB2104BC13830E /* LexTypography.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3325DDE43CB98D4608D9D0E5 /* LexTypography.swift */; };
+		4115ECE3E29DD5736884F21A /* SharedCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = E86C430DE4B312AF0FB0724B /* SharedCapture.swift */; };
+		4E1877F5626DDF646EE87F4F /* APIModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5E6B89D36538FC6BD39CF03 /* APIModels.swift */; };
+		5B9A5E9ACA8D7AA29BC09BD9 /* LexModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7746A989E2EA22263F0CFE30 /* LexModels.swift */; };
+		72FEDC0D6B0D0E94B9E9BCEE /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 571258B2A5020779AE7FAA8F /* GoogleService-Info.plist */; };
+		75AFA41E943B2BEC99FE5AC7 /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D3CD8255687D5D2F7037B05 /* LoginView.swift */; };
+		7646E78065CF81C60692FC7B /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5335F4F19E6B49EA01C3C87E /* AppConfig.swift */; };
+		77C892724D6412F4F9050774 /* OnboardingFlowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AFB2FE7837BE234421CFF6C /* OnboardingFlowView.swift */; };
+		7A6317B24922B0DB8D29E89E /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = B4371A25F1A884BEA6980422 /* FirebaseAuth */; };
+		7D725CEF8540C6DE1DAAC52B /* WordPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0D09B4D5C721A68015A5E66 /* WordPage.swift */; };
+		8285DB488D16987E763C85B5 /* QuizExperienceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5276ACCA769D1F70385CADA9 /* QuizExperienceView.swift */; };
+		828C3710F2A37DEF754B6AE1 /* AuthSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D1D47CFA6087FE8033D4F7C /* AuthSession.swift */; };
+		97A0AD56AFA1D2E48DF117AF /* FilterPillBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1C0C5F47905CD49ABC76257 /* FilterPillBar.swift */; };
+		9F855E040B53F1C487B53658 /* AppStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBD2231E4E27B4DED5473673 /* AppStore.swift */; };
+		A6AC76E0D36F31A248785E8D /* LexHaptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D8AA7ABC0A17224869EA7AA /* LexHaptics.swift */; };
+		AC379D376FCD3E0F9F2FC17F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2349ECD89A04A56F6BC99E53 /* Assets.xcassets */; };
+		AF7C242E804A9C8CE07138DE /* AnswerCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = C52321B7F7DD6397DA2DDE35 /* AnswerCard.swift */; };
+		B0CCC809076B69FDAF834F07 /* TodayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD0EE474D87BA19E6A836AB4 /* TodayView.swift */; };
+		B8031FB0E0AF7F9CD5692798 /* LexColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 037732EC52327765810A9F80 /* LexColors.swift */; };
+		BA1ABEFE042B5813C02BFBFC /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = 2A0DE87235BECCB9122EE5A6 /* FirebaseMessaging */; };
+		BBF2E1860DED1899A55914DC /* WordDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC3E30B7C285E21FC7B298B1 /* WordDetailView.swift */; };
+		BF8AF033EA9C7EA86468994A /* LexTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = D95E29DD3CAC92767B9BA19F /* LexTheme.swift */; };
+		C0C301B3E7444507A21690A8 /* CaptureWordSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8609055D3A49F8F3737220E /* CaptureWordSheet.swift */; };
+		C5EA6436A25C05E64ACEBDEF /* LexAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79B2EFD2C6F1D3DB6EDC1C5E /* LexAPI.swift */; };
+		C686D746716BDBD5758E5F0E /* MarkedSentence.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B81A5EBA9721E5D2F92EA7E /* MarkedSentence.swift */; };
+		CBB0B413039E08D6E6A7212B /* GoogleSignIn in Frameworks */ = {isa = PBXBuildFile; productRef = FC3EC03A477AA7235A881BCA /* GoogleSignIn */; };
+		CC3F401FCC3833D98409D2A9 /* Onboarding.swift in Sources */ = {isa = PBXBuildFile; fileRef = 052A5F15759343413A4CDEC7 /* Onboarding.swift */; };
+		D11BF555A20D2CF0405567AE /* SpeechService.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB10139244F86FCEAE478FE7 /* SpeechService.swift */; };
+		D1216B722EF65473D6D774FC /* AccountMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 261A4B7980DA61EC70EDE6C7 /* AccountMenu.swift */; };
+		D30BCE6ADAF5C7E07A58568E /* RhythmChangeControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30259D9C1FF6866B6E8ADA32 /* RhythmChangeControl.swift */; };
+		D3C661F23749DA709FAEBDCD /* PushRegistration.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9F7C7EB24C3D42B10744FE3 /* PushRegistration.swift */; };
+		DB18659675608136D907A8D4 /* SharedCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = E86C430DE4B312AF0FB0724B /* SharedCapture.swift */; };
+		E40F71DD5E480C12F6840C74 /* LexGradients.swift in Sources */ = {isa = PBXBuildFile; fileRef = 258D092087B9CCCC03D35323 /* LexGradients.swift */; };
+		F0CEEFFFC073270C6F2A15C4 /* ReminderExperienceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8D52A2C41644467DE297BC1 /* ReminderExperienceView.swift */; };
+		F4119F33F75A2B09CA08D414 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = A0D333652AE6561C06E76F20 /* FirebaseCore */; };
+		F56C2603CB34C5F249CE8A3E /* ReminderFrequencySheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278A4B0D0011BDE6AE026A47 /* ReminderFrequencySheet.swift */; };
+		F5EDDAFDC98977652DF675F4 /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F3A4A14D08483F76508104C /* LibraryView.swift */; };
+		FEC202A4893D6B0B16BC60C8 /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF883BC99C0C628CF55A7610 /* APIClient.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		EDED839CED77517EDD772DF3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 10BDBE829AB2765ED5611F5F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 5618C449EC974F0747676D45;
+			remoteInfo = LexShare;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		D240E929A256DF0318C2F052 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				3BD6E17CCE398D46693F6272 /* LexShare.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		037732EC52327765810A9F80 /* LexColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LexColors.swift; sourceTree = "<group>"; };
+		052A5F15759343413A4CDEC7 /* Onboarding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Onboarding.swift; sourceTree = "<group>"; };
+		1828647A4CDEF7EC33208DF6 /* LexApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LexApp.swift; sourceTree = "<group>"; };
+		2349ECD89A04A56F6BC99E53 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		258D092087B9CCCC03D35323 /* LexGradients.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LexGradients.swift; sourceTree = "<group>"; };
+		261A4B7980DA61EC70EDE6C7 /* AccountMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountMenu.swift; sourceTree = "<group>"; };
+		278A4B0D0011BDE6AE026A47 /* ReminderFrequencySheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderFrequencySheet.swift; sourceTree = "<group>"; };
+		28DA5DB1A39A3A923B6C6F94 /* MockData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockData.swift; sourceTree = "<group>"; };
+		2AFB2FE7837BE234421CFF6C /* OnboardingFlowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingFlowView.swift; sourceTree = "<group>"; };
+		2D1D47CFA6087FE8033D4F7C /* AuthSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthSession.swift; sourceTree = "<group>"; };
+		30259D9C1FF6866B6E8ADA32 /* RhythmChangeControl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RhythmChangeControl.swift; sourceTree = "<group>"; };
+		3325DDE43CB98D4608D9D0E5 /* LexTypography.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LexTypography.swift; sourceTree = "<group>"; };
+		3AA35F56E837D5D76AC28C5C /* FirebaseBootstrap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirebaseBootstrap.swift; sourceTree = "<group>"; };
+		3F58BC41AACB65A540E3EB09 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		5276ACCA769D1F70385CADA9 /* QuizExperienceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizExperienceView.swift; sourceTree = "<group>"; };
+		5335F4F19E6B49EA01C3C87E /* AppConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfig.swift; sourceTree = "<group>"; };
+		571258B2A5020779AE7FAA8F /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		5D8AA7ABC0A17224869EA7AA /* LexHaptics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LexHaptics.swift; sourceTree = "<group>"; };
+		716859DFC78094454ADA02C0 /* InsightsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InsightsView.swift; sourceTree = "<group>"; };
+		73747BB3A5D2730E4EF039DD /* Lex.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Lex.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		7746A989E2EA22263F0CFE30 /* LexModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LexModels.swift; sourceTree = "<group>"; };
+		79B2EFD2C6F1D3DB6EDC1C5E /* LexAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LexAPI.swift; sourceTree = "<group>"; };
+		7D3CD8255687D5D2F7037B05 /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
+		7F3A4A14D08483F76508104C /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
+		9B81A5EBA9721E5D2F92EA7E /* MarkedSentence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkedSentence.swift; sourceTree = "<group>"; };
+		A61A4C084510C25BAF4B4049 /* MiniStatCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiniStatCard.swift; sourceTree = "<group>"; };
+		A8E9D213479105446D015FB3 /* ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
+		B0D09B4D5C721A68015A5E66 /* WordPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordPage.swift; sourceTree = "<group>"; };
+		B8609055D3A49F8F3737220E /* CaptureWordSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureWordSheet.swift; sourceTree = "<group>"; };
+		BC3E30B7C285E21FC7B298B1 /* WordDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordDetailView.swift; sourceTree = "<group>"; };
+		BD0EE474D87BA19E6A836AB4 /* TodayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayView.swift; sourceTree = "<group>"; };
+		C52321B7F7DD6397DA2DDE35 /* AnswerCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnswerCard.swift; sourceTree = "<group>"; };
+		C8D52A2C41644467DE297BC1 /* ReminderExperienceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderExperienceView.swift; sourceTree = "<group>"; };
+		C9F7C7EB24C3D42B10744FE3 /* PushRegistration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PushRegistration.swift; sourceTree = "<group>"; };
+		D1BAF5800B5B267960322A83 /* LexShare.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = LexShare.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		D95E29DD3CAC92767B9BA19F /* LexTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LexTheme.swift; sourceTree = "<group>"; };
+		DBD2231E4E27B4DED5473673 /* AppStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStore.swift; sourceTree = "<group>"; };
+		E1C0C5F47905CD49ABC76257 /* FilterPillBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilterPillBar.swift; sourceTree = "<group>"; };
+		E5E6B89D36538FC6BD39CF03 /* APIModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIModels.swift; sourceTree = "<group>"; };
+		E86C430DE4B312AF0FB0724B /* SharedCapture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedCapture.swift; sourceTree = "<group>"; };
+		EB10139244F86FCEAE478FE7 /* SpeechService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechService.swift; sourceTree = "<group>"; };
+		EF883BC99C0C628CF55A7610 /* APIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIClient.swift; sourceTree = "<group>"; };
+		F1D91EBE6970806A156BE638 /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		6A61CCDA3EFF8F7CB12EB6F6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7A6317B24922B0DB8D29E89E /* FirebaseAuth in Frameworks */,
+				F4119F33F75A2B09CA08D414 /* FirebaseCore in Frameworks */,
+				BA1ABEFE042B5813C02BFBFC /* FirebaseMessaging in Frameworks */,
+				CBB0B413039E08D6E6A7212B /* GoogleSignIn in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		04BB219F6EDEBA700A60F313 /* LexShare */ = {
+			isa = PBXGroup;
+			children = (
+				A8E9D213479105446D015FB3 /* ShareViewController.swift */,
+			);
+			path = LexShare;
+			sourceTree = "<group>";
+		};
+		0FA78523AE8726BDFB8B7ECA /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				2D1D47CFA6087FE8033D4F7C /* AuthSession.swift */,
+				3AA35F56E837D5D76AC28C5C /* FirebaseBootstrap.swift */,
+				C9F7C7EB24C3D42B10744FE3 /* PushRegistration.swift */,
+				EB10139244F86FCEAE478FE7 /* SpeechService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		152C8811511AC15BFAE62DA4 /* Lex */ = {
+			isa = PBXGroup;
+			children = (
+				2349ECD89A04A56F6BC99E53 /* Assets.xcassets */,
+				571258B2A5020779AE7FAA8F /* GoogleService-Info.plist */,
+				3F58BC41AACB65A540E3EB09 /* Info.plist */,
+				1828647A4CDEF7EC33208DF6 /* LexApp.swift */,
+				A485B9938BF8877D99044005 /* Components */,
+				308EAF172D50D7323096D448 /* Config */,
+				57B0BB598E01B547A59942B5 /* Design */,
+				2F94B08146912218B5F9DCB1 /* Models */,
+				34ACF98523938D009C5EC9D6 /* Navigation */,
+				7BC9AD8CB5E3EEAA6CC70BA7 /* Network */,
+				7BFEB2632A46E11358CCE7E5 /* Screens */,
+				0FA78523AE8726BDFB8B7ECA /* Services */,
+				57647ED74D68AFA05B6215FD /* Sheets */,
+				ABBFB626DF6D6F920FEB69AB /* Store */,
+			);
+			path = Lex;
+			sourceTree = "<group>";
+		};
+		2F94B08146912218B5F9DCB1 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				7746A989E2EA22263F0CFE30 /* LexModels.swift */,
+				28DA5DB1A39A3A923B6C6F94 /* MockData.swift */,
+				052A5F15759343413A4CDEC7 /* Onboarding.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		308EAF172D50D7323096D448 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				5335F4F19E6B49EA01C3C87E /* AppConfig.swift */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		34ACF98523938D009C5EC9D6 /* Navigation */ = {
+			isa = PBXGroup;
+			children = (
+				F1D91EBE6970806A156BE638 /* MainTabView.swift */,
+			);
+			path = Navigation;
+			sourceTree = "<group>";
+		};
+		44EA9631D0438E7534AAFB04 /* Capture */ = {
+			isa = PBXGroup;
+			children = (
+				B8609055D3A49F8F3737220E /* CaptureWordSheet.swift */,
+			);
+			path = Capture;
+			sourceTree = "<group>";
+		};
+		4DA42F82418891445B329458 /* Quiz */ = {
+			isa = PBXGroup;
+			children = (
+				5276ACCA769D1F70385CADA9 /* QuizExperienceView.swift */,
+			);
+			path = Quiz;
+			sourceTree = "<group>";
+		};
+		57647ED74D68AFA05B6215FD /* Sheets */ = {
+			isa = PBXGroup;
+			children = (
+				278A4B0D0011BDE6AE026A47 /* ReminderFrequencySheet.swift */,
+			);
+			path = Sheets;
+			sourceTree = "<group>";
+		};
+		57B0BB598E01B547A59942B5 /* Design */ = {
+			isa = PBXGroup;
+			children = (
+				037732EC52327765810A9F80 /* LexColors.swift */,
+				258D092087B9CCCC03D35323 /* LexGradients.swift */,
+				5D8AA7ABC0A17224869EA7AA /* LexHaptics.swift */,
+				D95E29DD3CAC92767B9BA19F /* LexTheme.swift */,
+				3325DDE43CB98D4608D9D0E5 /* LexTypography.swift */,
+			);
+			path = Design;
+			sourceTree = "<group>";
+		};
+		6C59F7C4363DC8AAEE0F0AB2 /* Auth */ = {
+			isa = PBXGroup;
+			children = (
+				7D3CD8255687D5D2F7037B05 /* LoginView.swift */,
+			);
+			path = Auth;
+			sourceTree = "<group>";
+		};
+		6D2ACD3B4EA30CFEEB7737FB /* Reminder */ = {
+			isa = PBXGroup;
+			children = (
+				C8D52A2C41644467DE297BC1 /* ReminderExperienceView.swift */,
+			);
+			path = Reminder;
+			sourceTree = "<group>";
+		};
+		6DBA6976B0DACEDE2893189B /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				E86C430DE4B312AF0FB0724B /* SharedCapture.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		7B4FD5DD7F9835A4661409F0 /* WordDetail */ = {
+			isa = PBXGroup;
+			children = (
+				BC3E30B7C285E21FC7B298B1 /* WordDetailView.swift */,
+			);
+			path = WordDetail;
+			sourceTree = "<group>";
+		};
+		7BC9AD8CB5E3EEAA6CC70BA7 /* Network */ = {
+			isa = PBXGroup;
+			children = (
+				EF883BC99C0C628CF55A7610 /* APIClient.swift */,
+				E5E6B89D36538FC6BD39CF03 /* APIModels.swift */,
+				79B2EFD2C6F1D3DB6EDC1C5E /* LexAPI.swift */,
+			);
+			path = Network;
+			sourceTree = "<group>";
+		};
+		7BFEB2632A46E11358CCE7E5 /* Screens */ = {
+			isa = PBXGroup;
+			children = (
+				6C59F7C4363DC8AAEE0F0AB2 /* Auth */,
+				44EA9631D0438E7534AAFB04 /* Capture */,
+				C1967CBC8D969007225F75BA /* Home */,
+				F93342DCD91869C7E6640AF3 /* Insights */,
+				DE93211074126DDE48AC012E /* Library */,
+				C4A1BBE6F8D6599C1D2FEBEE /* Onboarding */,
+				4DA42F82418891445B329458 /* Quiz */,
+				6D2ACD3B4EA30CFEEB7737FB /* Reminder */,
+				7B4FD5DD7F9835A4661409F0 /* WordDetail */,
+			);
+			path = Screens;
+			sourceTree = "<group>";
+		};
+		A485B9938BF8877D99044005 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				261A4B7980DA61EC70EDE6C7 /* AccountMenu.swift */,
+				C52321B7F7DD6397DA2DDE35 /* AnswerCard.swift */,
+				E1C0C5F47905CD49ABC76257 /* FilterPillBar.swift */,
+				9B81A5EBA9721E5D2F92EA7E /* MarkedSentence.swift */,
+				A61A4C084510C25BAF4B4049 /* MiniStatCard.swift */,
+				30259D9C1FF6866B6E8ADA32 /* RhythmChangeControl.swift */,
+				B0D09B4D5C721A68015A5E66 /* WordPage.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		AB7FE99BF27408739190B1B7 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				73747BB3A5D2730E4EF039DD /* Lex.app */,
+				D1BAF5800B5B267960322A83 /* LexShare.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		ABBFB626DF6D6F920FEB69AB /* Store */ = {
+			isa = PBXGroup;
+			children = (
+				DBD2231E4E27B4DED5473673 /* AppStore.swift */,
+			);
+			path = Store;
+			sourceTree = "<group>";
+		};
+		BF652BA0D1BA30717AE08803 = {
+			isa = PBXGroup;
+			children = (
+				152C8811511AC15BFAE62DA4 /* Lex */,
+				04BB219F6EDEBA700A60F313 /* LexShare */,
+				6DBA6976B0DACEDE2893189B /* Shared */,
+				AB7FE99BF27408739190B1B7 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		C1967CBC8D969007225F75BA /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				BD0EE474D87BA19E6A836AB4 /* TodayView.swift */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
+		C4A1BBE6F8D6599C1D2FEBEE /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				2AFB2FE7837BE234421CFF6C /* OnboardingFlowView.swift */,
+			);
+			path = Onboarding;
+			sourceTree = "<group>";
+		};
+		DE93211074126DDE48AC012E /* Library */ = {
+			isa = PBXGroup;
+			children = (
+				7F3A4A14D08483F76508104C /* LibraryView.swift */,
+			);
+			path = Library;
+			sourceTree = "<group>";
+		};
+		F93342DCD91869C7E6640AF3 /* Insights */ = {
+			isa = PBXGroup;
+			children = (
+				716859DFC78094454ADA02C0 /* InsightsView.swift */,
+			);
+			path = Insights;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		5618C449EC974F0747676D45 /* LexShare */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1B9853C3460D655269E3F4E5 /* Build configuration list for PBXNativeTarget "LexShare" */;
+			buildPhases = (
+				2E077746D885C29195CFB660 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = LexShare;
+			packageProductDependencies = (
+			);
+			productName = LexShare;
+			productReference = D1BAF5800B5B267960322A83 /* LexShare.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		67067BA30A1AE94FD1EAB7F2 /* Lex */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CFBE9CA2F0DC9E8E3583E00F /* Build configuration list for PBXNativeTarget "Lex" */;
+			buildPhases = (
+				E2D2D1A650D1711D58D1E8D4 /* Sources */,
+				93FE99C6BA4ED05E964B3061 /* Resources */,
+				6A61CCDA3EFF8F7CB12EB6F6 /* Frameworks */,
+				D240E929A256DF0318C2F052 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				564964D61F4256A1B39EA6FB /* PBXTargetDependency */,
+			);
+			name = Lex;
+			packageProductDependencies = (
+				B4371A25F1A884BEA6980422 /* FirebaseAuth */,
+				A0D333652AE6561C06E76F20 /* FirebaseCore */,
+				2A0DE87235BECCB9122EE5A6 /* FirebaseMessaging */,
+				FC3EC03A477AA7235A881BCA /* GoogleSignIn */,
+			);
+			productName = Lex;
+			productReference = 73747BB3A5D2730E4EF039DD /* Lex.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		10BDBE829AB2765ED5611F5F /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					5618C449EC974F0747676D45 = {
+						DevelopmentTeam = 3UTQM4DSDC;
+						ProvisioningStyle = Automatic;
+					};
+					67067BA30A1AE94FD1EAB7F2 = {
+						DevelopmentTeam = 3UTQM4DSDC;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 7B4986B305F4FE7EC320D517 /* Build configuration list for PBXProject "Lex" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = BF652BA0D1BA30717AE08803;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				3BAC240C967943DC22D6EFB6 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				EBF0F25FC74B02995914D55D /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = AB7FE99BF27408739190B1B7 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				67067BA30A1AE94FD1EAB7F2 /* Lex */,
+				5618C449EC974F0747676D45 /* LexShare */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		93FE99C6BA4ED05E964B3061 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AC379D376FCD3E0F9F2FC17F /* Assets.xcassets in Resources */,
+				72FEDC0D6B0D0E94B9E9BCEE /* GoogleService-Info.plist in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		2E077746D885C29195CFB660 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				388D6F155E3CD3E9E6AE2913 /* ShareViewController.swift in Sources */,
+				4115ECE3E29DD5736884F21A /* SharedCapture.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E2D2D1A650D1711D58D1E8D4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FEC202A4893D6B0B16BC60C8 /* APIClient.swift in Sources */,
+				4E1877F5626DDF646EE87F4F /* APIModels.swift in Sources */,
+				D1216B722EF65473D6D774FC /* AccountMenu.swift in Sources */,
+				AF7C242E804A9C8CE07138DE /* AnswerCard.swift in Sources */,
+				7646E78065CF81C60692FC7B /* AppConfig.swift in Sources */,
+				9F855E040B53F1C487B53658 /* AppStore.swift in Sources */,
+				828C3710F2A37DEF754B6AE1 /* AuthSession.swift in Sources */,
+				C0C301B3E7444507A21690A8 /* CaptureWordSheet.swift in Sources */,
+				97A0AD56AFA1D2E48DF117AF /* FilterPillBar.swift in Sources */,
+				17719F3ADD4EAF77799ED098 /* FirebaseBootstrap.swift in Sources */,
+				1873506A6323ADDEEBA6C1BF /* InsightsView.swift in Sources */,
+				C5EA6436A25C05E64ACEBDEF /* LexAPI.swift in Sources */,
+				22E89801FB60456F9B367926 /* LexApp.swift in Sources */,
+				B8031FB0E0AF7F9CD5692798 /* LexColors.swift in Sources */,
+				E40F71DD5E480C12F6840C74 /* LexGradients.swift in Sources */,
+				A6AC76E0D36F31A248785E8D /* LexHaptics.swift in Sources */,
+				5B9A5E9ACA8D7AA29BC09BD9 /* LexModels.swift in Sources */,
+				BF8AF033EA9C7EA86468994A /* LexTheme.swift in Sources */,
+				3F89556D81BB2104BC13830E /* LexTypography.swift in Sources */,
+				F5EDDAFDC98977652DF675F4 /* LibraryView.swift in Sources */,
+				75AFA41E943B2BEC99FE5AC7 /* LoginView.swift in Sources */,
+				0B0784A7F451D53D672F8040 /* MainTabView.swift in Sources */,
+				C686D746716BDBD5758E5F0E /* MarkedSentence.swift in Sources */,
+				33973D9EAA58B74822C17791 /* MiniStatCard.swift in Sources */,
+				1F708DB0D0C30660486876E5 /* MockData.swift in Sources */,
+				CC3F401FCC3833D98409D2A9 /* Onboarding.swift in Sources */,
+				77C892724D6412F4F9050774 /* OnboardingFlowView.swift in Sources */,
+				D3C661F23749DA709FAEBDCD /* PushRegistration.swift in Sources */,
+				8285DB488D16987E763C85B5 /* QuizExperienceView.swift in Sources */,
+				F0CEEFFFC073270C6F2A15C4 /* ReminderExperienceView.swift in Sources */,
+				F56C2603CB34C5F249CE8A3E /* ReminderFrequencySheet.swift in Sources */,
+				D30BCE6ADAF5C7E07A58568E /* RhythmChangeControl.swift in Sources */,
+				DB18659675608136D907A8D4 /* SharedCapture.swift in Sources */,
+				D11BF555A20D2CF0405567AE /* SpeechService.swift in Sources */,
+				B0CCC809076B69FDAF834F07 /* TodayView.swift in Sources */,
+				BBF2E1860DED1899A55914DC /* WordDetailView.swift in Sources */,
+				7D725CEF8540C6DE1DAAC52B /* WordPage.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		564964D61F4256A1B39EA6FB /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 5618C449EC974F0747676D45 /* LexShare */;
+			targetProxy = EDED839CED77517EDD772DF3 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		35D53938D6E070F905C7C59E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = LexShare/LexShare.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 3UTQM4DSDC;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = LexShare/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Lex;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.falteinstudio.wordloop.share;
+				PRODUCT_NAME = LexShare;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		4C5B51B8AD075BFFEB0AA7DF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Lex/LexRelease.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 3UTQM4DSDC;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Lex/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Lex;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.falteinstudio.wordloop;
+				PRODUCT_NAME = Lex;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		5FD8055763E39C2D1A30F587 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		6BB69BB76E3B14493CF1522E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		90FC18F6A725A7AACF634269 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Lex/Lex.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 3UTQM4DSDC;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Lex/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Lex;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.falteinstudio.wordloop;
+				PRODUCT_NAME = Lex;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		F2DA785DE07095DB40C808D4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = LexShare/LexShare.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 3UTQM4DSDC;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = LexShare/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Lex;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.falteinstudio.wordloop.share;
+				PRODUCT_NAME = LexShare;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1B9853C3460D655269E3F4E5 /* Build configuration list for PBXNativeTarget "LexShare" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				35D53938D6E070F905C7C59E /* Debug */,
+				F2DA785DE07095DB40C808D4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		7B4986B305F4FE7EC320D517 /* Build configuration list for PBXProject "Lex" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6BB69BB76E3B14493CF1522E /* Debug */,
+				5FD8055763E39C2D1A30F587 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		CFBE9CA2F0DC9E8E3583E00F /* Build configuration list for PBXNativeTarget "Lex" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				90FC18F6A725A7AACF634269 /* Debug */,
+				4C5B51B8AD075BFFEB0AA7DF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		3BAC240C967943DC22D6EFB6 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 11.15.0;
+			};
+		};
+		EBF0F25FC74B02995914D55D /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/google/GoogleSignIn-iOS";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 8.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		2A0DE87235BECCB9122EE5A6 /* FirebaseMessaging */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 3BAC240C967943DC22D6EFB6 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseMessaging;
+		};
+		A0D333652AE6561C06E76F20 /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 3BAC240C967943DC22D6EFB6 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+		B4371A25F1A884BEA6980422 /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 3BAC240C967943DC22D6EFB6 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		FC3EC03A477AA7235A881BCA /* GoogleSignIn */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = EBF0F25FC74B02995914D55D /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */;
+			productName = GoogleSignIn;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 10BDBE829AB2765ED5611F5F /* Project object */;
+}

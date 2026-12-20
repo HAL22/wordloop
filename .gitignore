@@ -1,2 +1,10 @@
 .env
 conf
+backend/venv/
+backend/.venv/
+.venv/
+backend/__pycache__/
+backend/**/__pycache__/
+backend/.pytest_cache/
+backend/.mypy_cache/
+*.pyc

@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "apple-design": {
+      "commit": "e88d345da1da39320e77674d47345e30d5fed0e3",
+      "computedHash": "21ed27a0aa2a9a3e25c1ee0348a03e1e726a6efeb51fa61ec4bc54573005c738",
+      "skillPath": "SKILL.md",
+      "source": "dickwu/apple-design-skill",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
