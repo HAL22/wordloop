@@ -82,6 +82,7 @@ class MemoryWords:
         mapping = {
             "definition": "definition",
             "pronunciation": "pronunciation",
+            "partOfSpeech": "part_of_speech",
             "exampleUsage": "example_usage",
             "exampleUsages": "example_usages",
             "emotionalAssociation": "emotional_association",
@@ -113,6 +114,10 @@ class MemoryUsers:
     async def upsert(self, user_id: str, reminder_preference: str | None = None) -> None:
         del user_id, reminder_preference
 
+    async def get(self, user_id: str):
+        del user_id
+        return None
+
 
 class MemoryReminders:
     def __init__(self) -> None:
@@ -122,6 +127,10 @@ class MemoryReminders:
         del user_id, word_id
         self.batches.append(payloads)
 
+    async def list_for_word(self, user_id: str, word_id: str) -> list:
+        del user_id, word_id
+        return []
+
 
 class MemoryQuizzes:
     def __init__(self) -> None:
@@ -130,6 +139,10 @@ class MemoryQuizzes:
     async def create_batch(self, user_id: str, word_id: str, payloads: list[dict]) -> None:
         del user_id, word_id
         self.batches.append(payloads)
+
+    async def list_for_word(self, user_id: str, word_id: str) -> list:
+        del user_id, word_id
+        return []
 
 
 class MemoryLexicon:
@@ -178,6 +191,7 @@ class RecordingAI:
         return {
             "definition": definition,
             "pronunciation": "/ɪˈfemərəl/",
+            "part_of_speech": "adjective",
             "example_usages": [f"A {word} mist."],
         }
 
@@ -289,12 +303,18 @@ class LexiconRepositoryTests(unittest.IsolatedAsyncioTestCase):
         self.assertIsNone(await repo.get("ephemeral"))
         await repo.save_core(
             "ephemeral",
-            {"definition": "new", "pronunciation": "/x/", "example_usages": ["A new line."]},
+            {
+                "definition": "new",
+                "pronunciation": "/x/",
+                "part_of_speech": "adjective",
+                "example_usages": ["A new line."],
+            },
         )
 
         saved = store["ephemeral"]
         self.assertEqual(saved["promptVersion"], PROMPT_VERSION)
         self.assertEqual(saved["core"]["definition"], "new")
+        self.assertEqual(saved["core"]["part_of_speech"], "adjective")
         self.assertNotIn("assets", saved)
 
         await repo.save_assets(
@@ -335,6 +355,8 @@ class WordCacheTests(unittest.IsolatedAsyncioTestCase):
         self.assertIsNone(ai.asset_calls[0][3])
         self.assertEqual(created.context, f"She copied the {SECRET}.")
         self.assertNotIn(SECRET, created.definition or "")
+        self.assertEqual(created.part_of_speech, "adjective")
+        self.assertEqual(lexicon.cores["ephemeral"]["part_of_speech"], "adjective")
         stored = repr(lexicon.cores) + repr(lexicon.assets)
         self.assertNotIn(SECRET, stored)
         usage = next(item for batch in reminders.batches for item in batch if item["type"] == "usage")
@@ -349,6 +371,7 @@ class WordCacheTests(unittest.IsolatedAsyncioTestCase):
                 core={
                     "definition": "Lasting a very short time.",
                     "pronunciation": "/ɪˈfemərəl/",
+                    "part_of_speech": "adjective",
                     "example_usages": ["A cached mist."],
                 },
                 assets={
@@ -380,6 +403,7 @@ class WordCacheTests(unittest.IsolatedAsyncioTestCase):
         await service.generate_learning_assets("user", created.id)
 
         self.assertEqual(created.definition, "Lasting a very short time.")
+        self.assertEqual(created.part_of_speech, "adjective")
         usage = next(item for batch in reminders.batches for item in batch if item["type"] == "usage")
         self.assertEqual(usage["content"], SECRET)
         self.assertEqual(lexicon.assets["ephemeral"]["reminders"]["usage"], "A generic afternoon.")

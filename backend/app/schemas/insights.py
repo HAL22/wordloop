@@ -8,6 +8,11 @@ class InsightWord(BaseModel):
     word: str
 
 
+class WordsKeptDay(BaseModel):
+    date: str
+    count: int = 0
+
+
 class InsightsResponse(BaseModel):
     total_words: int = 0
     words_by_state: dict[str, int] = Field(default_factory=dict)
@@ -16,6 +21,7 @@ class InsightsResponse(BaseModel):
     quizzes_completed_week: int = 0
     fragile_words: list[InsightWord] = Field(default_factory=list)
     stable_words: int = 0
+    words_kept_by_day: list[WordsKeptDay] = Field(default_factory=list)
 
 
 class StateCount(BaseModel):

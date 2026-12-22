@@ -21,6 +21,7 @@ from app.schemas.words import (
     CreateWordResponse,
     PreviewQuiz,
     PreviewReminder,
+    UpdateWordRequest,
     WordListResponse,
     WordPreviewResponse,
     WordResponse,
@@ -30,6 +31,11 @@ from app.services.quiz_lanes import cloze_options, normalize_generated_quizzes, 
 from app.services.quiz_service import QuizService
 from app.services.reminder_service import ReminderService
 from app.utils.firestore import utc_now
+from app.utils.scheduling import (
+    build_reminder_schedule,
+    later_reminder_schedule,
+    quiz_ready_on,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -56,7 +62,7 @@ class WordService:
         self._settings = settings
 
     async def create_word(self, user_id: str, payload: CreateWordRequest) -> CreateWordResponse:
-        """Phase 1: save word, generate definition/pronunciation/examples, return immediately."""
+        """Phase 1: save word, generate definition/pronunciation/part of speech/examples, return immediately."""
         await self._user_repo.upsert(
             user_id,
             reminder_preference=payload.frequency.value,
@@ -82,6 +88,7 @@ class WordService:
             {
                 "definition": core.get("definition"),
                 "pronunciation": core.get("pronunciation"),
+                "partOfSpeech": _part_of_speech(core),
                 "exampleUsage": example_usage,
                 "exampleUsages": example_usages,
                 "generationStatus": GenerationStatus.CORE_READY.value,
@@ -102,8 +109,13 @@ class WordService:
             return
 
         frequency = ReminderFrequency(word.frequency or ReminderFrequency.BALANCED.value)
+        profile = await self._user_repo.get(user_id)
+        timezone_name = profile.timezone if profile else "UTC"
+        start = word.created_at or utc_now()
 
         try:
+            existing_reminders = await self._reminder_repo.list_for_word(user_id, word_id)
+            existing_quizzes = await self._quiz_repo.list_for_word(user_id, word_id)
             library_words = [
                 item.word
                 for item in await self._word_repo.list_words(user_id)
@@ -118,18 +130,11 @@ class WordService:
             reminder_payloads = self._reminder_service.build_scheduled_reminders(
                 frequency,
                 {k: str(v) for k, v in reminders_raw.items()},
+                start=start,
+                timezone_name=timezone_name,
             )
-            extra_reminders = [
-                r for r in reminder_payloads
-                if r["type"] not in {"meaning", "pronunciation", "usage"}
-            ]
-            scheduled_reminders = [
-                r for r in reminder_payloads
-                if r["type"] in {"meaning", "pronunciation", "usage"}
-            ]
-            await self._reminder_repo.create_batch(
-                user_id, word_id, scheduled_reminders + extra_reminders
-            )
+            if not existing_reminders:
+                await self._reminder_repo.create_batch(user_id, word_id, reminder_payloads)
 
             examples = list(word.example_usages or [])
             if word.example_usage and word.example_usage not in examples:
@@ -139,13 +144,14 @@ class WordService:
                 word=word.word,
                 context=word.context,
                 examples=examples,
-                now=utc_now(),
+                now=start,
                 frequency=frequency,
+                timezone_name=timezone_name,
             )
             _personalize_cloze(quiz_payloads, library_words, seed=word_id)
-            if quiz_payloads:
+            if quiz_payloads and not existing_quizzes:
                 await self._quiz_repo.create_batch(user_id, word_id, quiz_payloads)
-            else:
+            elif not quiz_payloads and not existing_quizzes:
                 logger.warning("No usable quizzes for word %s", word_id)
 
             await self._word_repo.update(
@@ -251,6 +257,7 @@ class WordService:
             word=word.word,
             definition=word.definition,
             pronunciation=word.pronunciation,
+            part_of_speech=word.part_of_speech,
             context=word.context,
             reminder=reminder or PreviewReminder(type="meaning", content=word.definition or word.word),
             quizzes=ordered,
@@ -263,6 +270,61 @@ class WordService:
             total=len(words),
         )
 
+    async def update_word(self, user_id: str, word_id: str, payload: UpdateWordRequest) -> WordResponse:
+        word = await self._word_repo.get(user_id, word_id)
+        if not word:
+            raise NotFoundError("Word not found")
+        updated = await self._word_repo.update(
+            user_id,
+            word_id,
+            {"frequency": payload.frequency.value},
+        )
+        await self._reschedule_for_frequency(user_id, updated, payload.frequency)
+        return await self.get_word(user_id, updated.id)
+
+    async def _reschedule_for_frequency(
+        self,
+        user_id: str,
+        word,
+        frequency: ReminderFrequency,
+    ) -> None:
+        start = word.created_at or utc_now()
+        profile = await self._user_repo.get(user_id)
+        timezone_name = profile.timezone if profile else "UTC"
+        schedule = {
+            reminder_type: scheduled_for
+            for reminder_type, scheduled_for in (
+                build_reminder_schedule(frequency, start=start, timezone_name=timezone_name)
+                + later_reminder_schedule(frequency, start=start, timezone_name=timezone_name)
+            )
+        }
+        for reminder in await self._reminder_repo.list_for_word(user_id, word.id):
+            if reminder.opened:
+                continue
+            scheduled_for = schedule.get(reminder.type)
+            if scheduled_for is None:
+                continue
+            await self._reminder_repo.update_scheduled_for(
+                user_id, word.id, reminder.id, scheduled_for
+            )
+        for quiz in await self._quiz_repo.list_for_word(user_id, word.id):
+            if quiz.completed or quiz.unlocked:
+                continue
+            await self._quiz_repo.update_available_at(
+                user_id,
+                word.id,
+                quiz.id,
+                quiz_ready_on(frequency, quiz.type, start, timezone_name=timezone_name),
+            )
+
+    async def delete_word(self, user_id: str, word_id: str) -> None:
+        word = await self._word_repo.get(user_id, word_id)
+        if not word:
+            raise NotFoundError("Word not found")
+        await self._reminder_repo.delete_for_word(user_id, word_id)
+        await self._quiz_repo.delete_for_word(user_id, word_id)
+        await self._word_repo.delete(user_id, word_id)
+
     async def get_word(self, user_id: str, word_id: str) -> WordResponse:
         word = await self._word_repo.get(user_id, word_id)
         if not word:
@@ -272,7 +334,11 @@ class WordService:
         return self._to_word_response(
             word,
             reminders=[_reminder_response(r) for r in reminders],
-            quizzes=[QuizService.to_response(q) for q in quizzes],
+            quizzes=[
+                QuizService.to_response(q)
+                for q in quizzes
+                if q.unlocked or q.completed
+            ],
         )
 
     def _to_create_response(self, word, *, example_usages: list[str]) -> CreateWordResponse:
@@ -293,6 +359,7 @@ class WordService:
             word=word.word,
             definition=word.definition,
             pronunciation=word.pronunciation,
+            part_of_speech=word.part_of_speech,
             example_usage=word.example_usage,
             example_usages=usages,
             emotional_association=word.emotional_association,
@@ -322,6 +389,11 @@ def _personalize_cloze(quizzes: list[dict], library_words: list[str], *, seed: s
             library_words=library_words,
             seed=seed,
         )
+
+
+def _part_of_speech(core: dict) -> str | None:
+    value = str(core.get("part_of_speech") or "").strip()
+    return value or None
 
 
 def _normalize_example_usages(core: dict) -> list[str]:
@@ -357,7 +429,7 @@ def _reminder_response(reminder) -> ReminderResponse:
 
 
 _QUIZ_ORDER = ("definition", "synonym", "antonym", "situation", "contextual")
-_REMINDER_ORDER = ("meaning", "usage", "imagery", "emotional", "contrast", "pronunciation")
+_REMINDER_ORDER = ("usage", "meaning", "contrast", "pronunciation", "emotional", "imagery")
 
 
 def _preview_reminder(reminders, definition: str | None) -> PreviewReminder | None:

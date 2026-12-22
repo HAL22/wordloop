@@ -8,10 +8,10 @@ from __future__ import annotations
 
 import random
 import re
-from datetime import datetime, time, timezone
+from datetime import datetime
 
 from app.models.enums import QuizType, ReminderFrequency
-from app.utils.scheduling import quiz_ready_on
+from app.utils.scheduling import local_date, quiz_ready_on
 
 MEANING_TYPES = frozenset(
     {
@@ -165,7 +165,13 @@ def latest_opened_reminder(reminders: list):
     return max(opened, key=lambda reminder: reminder.opened_at)
 
 
-def cloze_is_due(quiz, reminders: list, now: datetime) -> bool:
+def cloze_is_due(
+    quiz,
+    reminders: list,
+    now: datetime,
+    *,
+    timezone_name: str | None = "UTC",
+) -> bool:
     """Missing-word items wait until the reminder day has passed."""
     if quiz.completed or not is_cloze_type(quiz.type):
         return False
@@ -175,10 +181,10 @@ def cloze_is_due(quiz, reminders: list, now: datetime) -> bool:
     if not opened:
         return False
     opened_at = [reminder.opened_at for reminder in opened if reminder.opened_at is not None]
+    today = local_date(now, timezone_name)
     if opened_at:
-        return max(opened_at).date() < now.date()
-    start = datetime.combine(now.date(), time.min, tzinfo=timezone.utc)
-    return quiz.available_at is not None and quiz.available_at < start
+        return local_date(max(opened_at), timezone_name) < today
+    return quiz.available_at is not None and local_date(quiz.available_at, timezone_name) < today
 
 
 def cloze_options(
@@ -262,6 +268,7 @@ def normalize_generated_quizzes(
     examples: list[str],
     now: datetime,
     frequency: ReminderFrequency = ReminderFrequency.BALANCED,
+    timezone_name: str | None = "UTC",
 ) -> list[dict]:
     """Keep meaning quizzes for the reminder, and one cloze for a later day."""
     meaning: dict[QuizType, dict] = {}
@@ -287,6 +294,7 @@ def normalize_generated_quizzes(
                 examples=examples,
                 now=now,
                 frequency=frequency,
+                timezone_name=timezone_name,
             )
             continue
         if quiz_type not in _GENERATED_MEANING:
@@ -306,7 +314,9 @@ def normalize_generated_quizzes(
                 "answers": options,
                 "correct_answer": correct,
                 "unlocked": False,
-                "available_at": quiz_ready_on(frequency, quiz_type, now),
+                "available_at": quiz_ready_on(
+                    frequency, quiz_type, now, timezone_name=timezone_name
+                ),
             },
         )
 
@@ -325,6 +335,7 @@ def _contextual_payload(
     examples: list[str],
     now: datetime,
     frequency: ReminderFrequency,
+    timezone_name: str | None = "UTC",
 ) -> dict:
     stem = _fresh_cloze_stem(question, word=word, context=context, examples=examples)
     distractors = [item for item in answers if item.casefold() != word.casefold() and len(item.split()) == 1]
@@ -335,7 +346,9 @@ def _contextual_payload(
         "answers": options,
         "correct_answer": word,
         "unlocked": False,
-        "available_at": quiz_ready_on(frequency, QuizType.CONTEXTUAL, now),
+        "available_at": quiz_ready_on(
+            frequency, QuizType.CONTEXTUAL, now, timezone_name=timezone_name
+        ),
     }
 
 

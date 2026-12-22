@@ -21,7 +21,7 @@ async def with_retry(
             return await fn()
         except Exception as exc:
             last_error = exc
-            if attempt == max_attempts:
+            if attempt == max_attempts or not _retryable(exc):
                 break
             delay = base_delay * (2 ** (attempt - 1))
             logger.warning(
@@ -35,3 +35,15 @@ async def with_retry(
             await asyncio.sleep(delay)
     assert last_error is not None
     raise last_error
+
+
+def _retryable(exc: Exception) -> bool:
+    name = type(exc).__name__
+    if name in {"UnregisteredError", "SenderIdMismatchError"}:
+        return False
+    code = str(getattr(exc, "code", "") or "")
+    return code not in {
+        "registration-token-not-registered",
+        "invalid-registration-token",
+        "mismatched-credential",
+    }

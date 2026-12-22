@@ -1,5 +1,5 @@
 # Bump when the prompts below change so cached lexicon entries are generated again.
-PROMPT_VERSION = 1
+PROMPT_VERSION = 2
 
 WORD_GENERATION_SYSTEM = """You are a calm, intelligent vocabulary coach for a memory app called Lex.
 Be concise, warm, and precise. Never feel like flashcards. Output valid JSON only."""
@@ -11,8 +11,12 @@ Return JSON only:
 {{
   "definition": "concise definition",
   "pronunciation": "IPA or phonetic guide",
+  "part_of_speech": "noun, verb, adjective, or adverb",
   "example_usages": ["natural sentence 1", "natural sentence 2"]
-}}"""
+}}
+
+part_of_speech is a short dictionary label in lowercase, such as noun, verb, adjective, or adverb.
+If the word has more than one common class, return the primary one, or two joined with · ."""
 
 WORD_LEARNING_ASSETS_TEMPLATE = """Create spaced-repetition reminders and quizzes for "{word}".
 Definition: {definition}

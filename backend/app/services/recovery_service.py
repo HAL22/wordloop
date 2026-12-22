@@ -35,19 +35,27 @@ class RecoveryService:
             return
         if word.state == WordState.RECOVERY:
             return
+        if word.learning_assets_status != "ready" and word.generation_status != "assets_ready":
+            return
 
         quizzes = await self._quiz_repo.list_for_word(user_id, word_id)
+        if not quizzes:
+            return
         if any(not quiz.completed for quiz in quizzes):
             return
+        attempts = []
+        if self._attempt_repo is not None:
+            attempts = await self._attempt_repo.list_for_word(user_id, word_id)
+            if not attempts:
+                return
         if len(quizzes) >= self._settings.max_quizzes_per_word:
             return
-        if self._attempt_repo is not None:
+        if attempts:
             reminders = await self._reminder_repo.list_for_word(user_id, word_id)
             engagement = self._scoring.engagement_from_reminders(
                 sum(1 for reminder in reminders if reminder.opened),
                 len(reminders),
             )
-            attempts = await self._attempt_repo.list_for_word(user_id, word_id)
             low_streak = self._scoring.consecutive_below_threshold(
                 attempts,
                 engagement,

@@ -75,7 +75,7 @@ class NotificationService:
             data=payload,
             apns=messaging.APNSConfig(
                 payload=messaging.APNSPayload(
-                    aps=messaging.Aps(sound="default", badge=count),
+                    aps=messaging.Aps(sound="default", badge=count, category="lex.morning"),
                 )
             ),
             token=token,
@@ -116,7 +116,7 @@ class NotificationService:
             data={k: str(v) for k, v in data.items()},
             apns=messaging.APNSConfig(
                 payload=messaging.APNSPayload(
-                    aps=messaging.Aps(sound="default", badge=badge),
+                    aps=messaging.Aps(sound="default", badge=badge, category="lex.morning"),
                 )
             ),
             token=token,
@@ -141,5 +141,4 @@ def token_was_rejected(exc: Exception) -> bool:
     return code in {
         "registration-token-not-registered",
         "invalid-registration-token",
-        "invalid-argument",
     }

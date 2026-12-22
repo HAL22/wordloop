@@ -45,7 +45,7 @@ def seed() -> None:
                 "users/{id}/onboarding/state": "latest first-run stage and whether it finished",
                 "users/{id}/onboardingStages": "one document per stage, including skips",
                 "users/{id}/onboardingEvents": "entered, skipped, and completed, in order",
-                "lexicon/{word}": "shared generated definition, pronunciation, reminders, and quizzes",
+                "lexicon/{word}": "shared generated definition, pronunciation, part of speech, reminders, and quizzes",
             },
             "updatedAt": now,
         },

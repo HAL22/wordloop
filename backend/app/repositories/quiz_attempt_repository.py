@@ -1,5 +1,7 @@
 from typing import Any
 
+from google.cloud.firestore_v1 import FieldFilter
+
 from app.models.domain import QuizAttemptDocument
 from app.repositories.base import BaseRepository
 from app.utils.firestore import parse_firestore_datetime, utc_now
@@ -51,8 +53,18 @@ class QuizAttemptRepository(BaseRepository):
         word_id: str,
         limit: int = 20,
     ) -> list[QuizAttemptDocument]:
-        attempts = await self.list_recent(user_id, limit=200)
-        return [attempt for attempt in attempts if attempt.word_id == word_id][:limit]
+        query = (
+            self._attempts_col(user_id)
+            .where(filter=FieldFilter("wordId", "==", word_id))
+            .order_by("createdAt", direction="DESCENDING")
+            .limit(limit)
+        )
+        try:
+            docs = [doc async for doc in query.stream()]
+            return [self._to_model(doc.id, doc.to_dict() or {}) for doc in docs]
+        except Exception:
+            attempts = await self.list_recent(user_id, limit=200)
+            return [attempt for attempt in attempts if attempt.word_id == word_id][:limit]
 
     async def count_completed_since(self, user_id: str, since) -> int:
         attempts = await self.list_recent(user_id, limit=200)

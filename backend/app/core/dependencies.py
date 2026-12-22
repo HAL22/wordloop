@@ -99,6 +99,7 @@ def get_quiz_service() -> QuizService:
         scoring=get_memory_scoring_service(),
         event_repo=get_event_repository(),
         ai_service=get_ai_service(),
+        user_repo=get_user_repository(),
     )
 
 
@@ -152,6 +153,7 @@ def get_review_service() -> ReviewService:
         reminder_repo=get_reminder_repository(),
         quiz_repo=get_quiz_repository(),
         word_repo=get_word_repository(),
+        user_repo=get_user_repository(),
     )
 
 
@@ -161,6 +163,7 @@ def get_insights_service() -> InsightsService:
         word_repo=get_word_repository(),
         attempt_repo=get_quiz_attempt_repository(),
         reminder_repo=get_reminder_repository(),
+        user_repo=get_user_repository(),
     )
 
 

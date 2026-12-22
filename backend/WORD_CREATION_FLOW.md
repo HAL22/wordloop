@@ -6,7 +6,7 @@ How the backend handles a new word from the iOS app: fast core content for the U
 
 | Phase | When | Vertex AI call | Returned to app | Stored in Firestore |
 |-------|------|----------------|-----------------|---------------------|
-| **1 — Core** | Synchronous (same HTTP request) | `generate_word_core` | Definition, pronunciation, usage examples | Word document updated |
+| **1 — Core** | Synchronous (same HTTP request) | `generate_word_core` | Definition, pronunciation, part of speech, usage examples | Word document updated |
 | **2 — Learning assets** | Background (after HTTP response) | `generate_learning_assets` | Not in create response | Reminders, quizzes, emotional association |
 
 **Endpoint:** `POST /api/v1/words`  
@@ -22,7 +22,7 @@ App                    API                         Vertex AI              Firest
  │── POST /words ──────►│                              │                      │
  │                      │── create word (pending) ────────────────────────────►│
  │                      │── generate_word_core ─────►│                      │
- │                      │◄─ definition, pronunciation, examples ───────────│
+ │                      │◄─ definition, pronunciation, part of speech, examples ─│
  │                      │── update word (core_ready) ────────────────────────►│
  │◄─ 201 + core JSON ───│                              │                      │
  │                      │                              │                      │
@@ -66,7 +66,7 @@ Authorization: Bearer <firebase_id_token>
 1. Upsert user profile (`reminderPreference` from `frequency`).
 2. Create word document under `users/{userId}/words/{wordId}` with `generationStatus: pending`.
 3. Call Vertex AI (Gemini) with `WORD_CORE_USER_TEMPLATE` → `AIService.generate_word_core()`.
-4. Update word with definition, pronunciation, and examples.
+4. Update word with definition, pronunciation, part of speech, and examples.
 5. Set `generationStatus: core_ready`, `learningAssetsStatus: pending`.
 6. Return `201` response to the client.
 7. Enqueue `generate_learning_assets` via FastAPI `BackgroundTasks`.
@@ -79,6 +79,7 @@ Authorization: Bearer <firebase_id_token>
   "word": "ephemeral",
   "definition": "Lasting for a very short time.",
   "pronunciation": "/ɪˈfemərəl/",
+  "part_of_speech": "adjective",
   "example_usage": "The ephemeral mist vanished by noon.",
   "example_usages": [
     "The ephemeral mist vanished by noon.",
@@ -168,7 +169,7 @@ Today shows the oldest items first, capped at 5 reminders, 3 meaning quizzes, an
 | Value | Meaning |
 |-------|---------|
 | `pending` | Word record created; core AI not finished yet |
-| `core_ready` | Definition / pronunciation / examples available |
+| `core_ready` | Definition / pronunciation / part of speech / examples available |
 | `assets_ready` | Reminders and quizzes persisted |
 | `assets_failed` | Background asset generation failed; core content still usable |
 
@@ -184,7 +185,7 @@ Simpler flag for the app UI:
 
 ### Recommended client behavior
 
-1. On `POST /words` success with `learning_assets_status: pending` → show definition, pronunciation, and `example_usages` immediately.
+1. On `POST /words` success with `learning_assets_status: pending` → show definition, pronunciation, part of speech, and `example_usages` immediately.
 2. Poll `GET /api/v1/words/{id}` every few seconds until `learning_assets_status` is `ready` or `failed` (or refresh on next app open).
 3. Use `GET /api/v1/reviews/today` for due reminders/quizzes once assets are ready.
 4. Do not expect reminders/quizzes in the create response.
@@ -196,7 +197,7 @@ Simpler flag for the app UI:
 ```
 users/{userId}
   └── words/{wordId}
-        ├── word, definition, pronunciation, exampleUsage, exampleUsages[]
+        ├── word, definition, pronunciation, partOfSpeech, exampleUsage, exampleUsages[]
         ├── generationStatus, learningAssetsStatus, frequency, context, state, memoryScore, ...
         ├── reminders/{reminderId}
         │     └── type, content, scheduledFor, delivered, opened, openedAt
@@ -214,7 +215,7 @@ users/{userId}
 | `GET` | `/api/v1/words/{id}` | Poll asset readiness; fetch full word |
 | `GET` | `/api/v1/reviews/today` | Due reminders/quizzes for the day |
 | `POST` | `/api/v1/events` | Track `reminder_opened`, etc.; may unlock quizzes |
-| `POST` | `/api/v1/workers/process-reminders` | Cron: send FCM for due reminders |
+| `POST` | `/api/v1/workers/process-daily` | Cron: one morning note for due reminders and quizzes |
 
 ---
 

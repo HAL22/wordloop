@@ -96,6 +96,7 @@ def _public_core(core: dict[str, Any]) -> dict[str, Any]:
     return {
         "definition": _text(core.get("definition")),
         "pronunciation": _text(core.get("pronunciation")),
+        "part_of_speech": _text(core.get("part_of_speech")),
         "example_usages": [_text(item) for item in usages if _text(item)],
     }
 

@@ -152,6 +152,7 @@ def _mock_word_core(word: str, context: str | None) -> dict[str, Any]:
     return {
         "definition": f"A word you chose to keep from reading: {word}.",
         "pronunciation": f"/{word.lower()}/",
+        "part_of_speech": "noun",
         "example_usages": [
             quote,
             f"She used “{word}” exactly as it appeared on the page.",

@@ -14,7 +14,11 @@ class UserProfile(BaseModel):
     reminder_preference: str | None = None
     timezone: str = "UTC"
     fcm_token: str | None = None
+    fcm_tokens: dict[str, str] = Field(default_factory=dict)
     last_push_at: datetime | None = None
+    morning_hour: int = 8
+    morning_notes_enabled: bool = True
+    morning_send_date: str | None = None
 
 
 class WordDocument(BaseModel):
@@ -22,6 +26,7 @@ class WordDocument(BaseModel):
     word: str
     definition: str | None = None
     pronunciation: str | None = None
+    part_of_speech: str | None = None
     example_usage: str | None = None
     emotional_association: str | None = None
     state: WordState = WordState.NEW

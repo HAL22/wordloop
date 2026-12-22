@@ -21,8 +21,9 @@ class ReminderService:
         reminder_contents: dict[str, str],
         *,
         start: datetime | None = None,
+        timezone_name: str | None = "UTC",
     ) -> list[dict]:
-        schedule = build_reminder_schedule(frequency, start=start)
+        schedule = build_reminder_schedule(frequency, start=start, timezone_name=timezone_name)
         payloads: list[dict] = []
         for reminder_type, scheduled_for in schedule:
             content = _content_for(reminder_type, reminder_contents)
@@ -35,7 +36,9 @@ class ReminderService:
                     "scheduled_for": scheduled_for,
                 }
             )
-        for reminder_type, scheduled_for in later_reminder_schedule(frequency, start=start):
+        for reminder_type, scheduled_for in later_reminder_schedule(
+            frequency, start=start, timezone_name=timezone_name
+        ):
             content = reminder_contents.get(reminder_type.value, "").strip()
             if not content:
                 continue
@@ -54,5 +57,5 @@ def _content_for(reminder_type: ReminderType, reminder_contents: dict[str, str])
     if content:
         return content
     if reminder_type == ReminderType.CONTRAST:
-        return reminder_contents.get(ReminderType.PRONUNCIATION.value, "").strip()
+        return reminder_contents.get(ReminderType.MEANING.value, "").strip()
     return ""

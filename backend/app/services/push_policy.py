@@ -1,22 +1,25 @@
 from datetime import datetime, timezone
-from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-# One note at 8:00 in the person's timezone. The job runs every hour and only
-# sends during that hour. Three mornings, then the phone stays quiet.
-MORNING_HOUR = 8
+from app.utils.scheduling import local_date, local_now
+
+# One note in the person's chosen morning hour. The job runs every hour.
+# A short catch-up window covers a missed hour. Three mornings, then the phone stays quiet.
+DEFAULT_MORNING_HOUR = 8
+CATCH_UP_HOURS = 3
 MAX_MORNINGS = 3
+MIN_MORNING_HOUR = 6
+MAX_MORNING_HOUR = 11
 
 
-def local_now(timezone_name: str) -> datetime:
-    try:
-        zone = ZoneInfo(timezone_name or "UTC")
-    except ZoneInfoNotFoundError:
-        zone = ZoneInfo("UTC")
-    return datetime.now(zone)
+def clamp_morning_hour(hour: int | None) -> int:
+    if hour is None:
+        return DEFAULT_MORNING_HOUR
+    return max(MIN_MORNING_HOUR, min(MAX_MORNING_HOUR, int(hour)))
 
 
-def is_morning_hour(local: datetime) -> bool:
-    return local.hour == MORNING_HOUR
+def is_morning_window(local: datetime, morning_hour: int | None = None) -> bool:
+    start = clamp_morning_hour(morning_hour)
+    return start <= local.hour < start + CATCH_UP_HOURS
 
 
 def already_sent_this_morning(last_push_at: datetime | None, local: datetime) -> bool:
@@ -64,7 +67,29 @@ def morning_body(*, reminders: int, meaning: int, cloze: int) -> str:
     return f"{total} words are waiting."
 
 
+def morning_send_key(local: datetime) -> str:
+    return local.date().isoformat()
+
+
 def _on_local_day(moment: datetime, local: datetime) -> bool:
     if moment.tzinfo is None:
         moment = moment.replace(tzinfo=timezone.utc)
     return moment.astimezone(local.tzinfo).date() == local.date()
+
+
+# Re-export local helpers so digest code can keep importing from push_policy.
+__all__ = [
+    "CATCH_UP_HOURS",
+    "DEFAULT_MORNING_HOUR",
+    "MAX_MORNINGS",
+    "already_sent_this_morning",
+    "clamp_morning_hour",
+    "include_in_morning",
+    "is_morning_window",
+    "local_date",
+    "local_now",
+    "morning_body",
+    "morning_send_key",
+    "mornings_used",
+    "next_push_count",
+]

@@ -8,6 +8,7 @@ from app.repositories.event_repository import EventRepository
 from app.repositories.quiz_attempt_repository import QuizAttemptRepository
 from app.repositories.quiz_repository import QuizRepository
 from app.repositories.reminder_repository import ReminderRepository
+from app.repositories.user_repository import UserRepository
 from app.repositories.word_repository import WordRepository
 from app.schemas.quizzes import QuizResponse, SubmitQuizResponse
 from app.services.ai_service import AIService
@@ -23,6 +24,7 @@ from app.services.quiz_lanes import (
     shuffle_answers,
 )
 from app.utils.firestore import utc_now
+from app.utils.scheduling import next_local_day_start
 
 logger = logging.getLogger(__name__)
 
@@ -44,6 +46,7 @@ class QuizService:
         scoring: MemoryScoringService,
         event_repo: EventRepository | None = None,
         ai_service: AIService | None = None,
+        user_repo: UserRepository | None = None,
     ) -> None:
         self._quiz_repo = quiz_repo
         self._reminder_repo = reminder_repo
@@ -52,6 +55,7 @@ class QuizService:
         self._scoring = scoring
         self._event_repo = event_repo
         self._ai = ai_service
+        self._user_repo = user_repo or UserRepository()
 
     async def can_unlock(self, user_id: str, word_id: str, settings: Settings) -> bool:
         _ = settings
@@ -78,17 +82,41 @@ class QuizService:
         if not located:
             raise NotFoundError("Quiz not found")
         word_id, quiz = located
-        if not quiz.unlocked:
-            reminders = await self._reminder_repo.list_for_word(user_id, word_id)
-            cloze_ready = is_cloze_type(quiz.type) and cloze_is_due(quiz, reminders, utc_now())
-            if not cloze_ready and not await self.can_unlock(user_id, word_id, settings):
-                raise ForbiddenError("Quiz locked until reminders are engaged")
         word = await self._word_repo.get(user_id, word_id)
         if not word:
             raise NotFoundError("Word not found")
+        if quiz.completed:
+            quizzes = await self._quiz_repo.list_for_word(user_id, word_id)
+            return SubmitQuizResponse(
+                correct=answer.strip().lower() == quiz.correct_answer.strip().lower(),
+                memory_score=word.memory_score,
+                word_state=word.state.value,
+                correct_answer=quiz.correct_answer,
+                follow_up=None,
+                quiz_count=len(quizzes),
+                quiz_limit=settings.max_quizzes_per_word,
+            )
+
+        profile = await self._user_repo.get(user_id)
+        timezone_name = profile.timezone if profile else "UTC"
+        reminders = await self._reminder_repo.list_for_word(user_id, word_id)
+        now = utc_now()
+        cloze_ready = is_cloze_type(quiz.type) and cloze_is_due(
+            quiz, reminders, now, timezone_name=timezone_name
+        )
+        available = quiz.available_at is None or quiz.available_at <= now
+        if not available or (not quiz.unlocked and not cloze_ready):
+            raise ForbiddenError("Quiz locked until reminders are engaged")
+        if cloze_ready and not quiz.unlocked:
+            await self._quiz_repo.mark_unlocked(user_id, word_id, quiz_id)
+            quiz.unlocked = True
+
+        allowed = {item.strip().lower() for item in quiz.answers if item.strip()}
+        allowed.add(quiz.correct_answer.strip().lower())
+        if answer.strip().lower() not in allowed:
+            raise ForbiddenError("Choose one of the answers")
 
         correct = answer.strip().lower() == quiz.correct_answer.strip().lower()
-        reminders = await self._reminder_repo.list_for_word(user_id, word_id)
         engagement = self._scoring.engagement_from_reminders(
             sum(1 for r in reminders if r.opened),
             len(reminders),
@@ -135,6 +163,7 @@ class QuizService:
             attempts=attempts,
             engagement=engagement,
             settings=settings,
+            timezone_name=timezone_name,
         )
         quizzes = await self._quiz_repo.list_for_word(user_id, word_id)
         return SubmitQuizResponse(
@@ -142,7 +171,7 @@ class QuizService:
             memory_score=score,
             word_state=new_state.value,
             correct_answer=quiz.correct_answer,
-            follow_up=self.to_response(follow_up) if follow_up else None,
+            follow_up=None,
             quiz_count=len(quizzes),
             quiz_limit=settings.max_quizzes_per_word,
         )
@@ -157,6 +186,7 @@ class QuizService:
         attempts,
         engagement: float,
         settings: Settings,
+        timezone_name: str = "UTC",
     ) -> QuizDocument | None:
         if self._ai is None:
             return None
@@ -239,7 +269,7 @@ class QuizService:
                     "answers": options,
                     "correct_answer": correct_answer,
                     "unlocked": True,
-                    "available_at": utc_now(),
+                    "available_at": next_local_day_start(timezone_name),
                 }
             ],
         )

@@ -12,18 +12,16 @@ class MemoryScoringService:
         self,
         *,
         accuracy: float,
-        confidence: float,
-        response_speed: float,
+        confidence: float = 0.0,
+        response_speed: float = 0.0,
         engagement: float,
     ) -> float:
-        """Weighted memory score in [0, 1]."""
-        speed_factor = max(0.0, min(1.0, 1.0 - (response_speed / 30.0)))
-        score = (
-            accuracy * 0.5
-            + confidence * 0.2
-            + speed_factor * 0.2
-            + engagement * 0.1
-        )
+        """Memory score from recall, with a small reminder-engagement share.
+
+        Confidence and response time stay on the attempt as telemetry.
+        """
+        _ = confidence, response_speed
+        score = accuracy * 0.9 + engagement * 0.1
         return round(max(0.0, min(1.0, score)), 3)
 
     def blend_from_attempts(
@@ -38,14 +36,7 @@ class MemoryScoringService:
         if not recent:
             return 0.0
         accuracy = sum(1.0 if attempt.correct else 0.0 for attempt in recent) / len(recent)
-        confidence = sum(attempt.confidence for attempt in recent) / len(recent)
-        speed = sum(attempt.response_time for attempt in recent) / len(recent)
-        return self.compute_score(
-            accuracy=accuracy,
-            confidence=confidence,
-            response_speed=speed,
-            engagement=engagement,
-        )
+        return self.compute_score(accuracy=accuracy, engagement=engagement)
 
     def consecutive_below_threshold(
         self,

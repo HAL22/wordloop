@@ -9,9 +9,10 @@ from app.services.notification_service import NotificationService, token_was_rej
 from app.services.push_policy import (
     already_sent_this_morning,
     include_in_morning,
-    is_morning_hour,
+    is_morning_window,
     local_now,
     morning_body,
+    morning_send_key,
     next_push_count,
 )
 from app.services.quiz_lanes import is_cloze_type
@@ -61,19 +62,21 @@ class DigestWorker:
             if user_id.startswith("_"):
                 continue
             user = await self._user_repo.get(user_id)
-            if not user or not user.fcm_token:
+            tokens = self._user_repo.push_tokens(user) if user else []
+            if not user or not tokens or not user.morning_notes_enabled:
                 skipped += 1
                 continue
             local = local_now(user.timezone)
+            send_key = morning_send_key(local)
             if not force:
-                if not is_morning_hour(local):
+                if not is_morning_window(local, user.morning_hour):
                     skipped += 1
                     continue
-                if already_sent_this_morning(user.last_push_at, local):
+                if already_sent_this_morning(user.last_push_at, local) or user.morning_send_date == send_key:
                     skipped += 1
                     continue
             try:
-                today = await self._reviews.get_today(user_id)
+                today = await self._reviews.get_today(user_id, timezone_name=user.timezone)
             except Exception:
                 logger.exception("Morning review failed user=%s", user_id)
                 errors += 1
@@ -122,33 +125,49 @@ class DigestWorker:
                 skipped += 1
                 continue
 
+            if not force:
+                claimed = await self._user_repo.claim_morning_send(user_id, send_key)
+                if not claimed:
+                    skipped += 1
+                    continue
+
             body = morning_body(
                 reminders=len(reminders),
                 meaning=len(meaning),
                 cloze=len(cloze),
             )
-            try:
-                await self._notifications.send_daily(
-                    user.fcm_token,
-                    body=body,
-                    count=waiting,
-                    data=_open_target(reminders, meaning, cloze),
-                )
-            except messaging.UnregisteredError:
-                await self._user_repo.clear_fcm_token(user_id)
-                logger.info("Cleared unregistered push token user=%s", user_id)
-                skipped += 1
-                continue
-            except Exception as exc:
-                if token_was_rejected(exc):
-                    await self._user_repo.clear_fcm_token(user_id)
-                    logger.info("Cleared rejected push token user=%s", user_id)
+            sent_any = False
+            last_error: Exception | None = None
+            for token in tokens:
+                try:
+                    await self._notifications.send_daily(
+                        token,
+                        body=body,
+                        count=waiting,
+                        data=_open_target(reminders, meaning, cloze),
+                    )
+                    sent_any = True
+                except messaging.UnregisteredError:
+                    await self._user_repo.clear_fcm_token(user_id, token)
+                    logger.info("Cleared unregistered push token user=%s", user_id)
+                except Exception as exc:
+                    if token_was_rejected(exc):
+                        await self._user_repo.clear_fcm_token(user_id, token)
+                        logger.info("Cleared rejected push token user=%s", user_id)
+                        continue
+                    last_error = exc
+                    logger.exception("Morning push failed user=%s", user_id)
+
+            if not sent_any:
+                if not force:
+                    await self._user_repo.release_morning_send(user_id, send_key)
+                if last_error is not None:
+                    errors += 1
+                else:
                     skipped += 1
-                    continue
-                logger.exception("Morning push failed user=%s", user_id)
-                errors += 1
                 continue
 
+            await self._user_repo.mark_push_sent(user_id, send_key)
             for word_id, stored in reminders:
                 await self._reminders.mark_delivered(
                     user_id,
@@ -169,6 +188,5 @@ class DigestWorker:
                         already_sent=stored_quiz.notified,
                     ),
                 )
-            await self._user_repo.mark_push_sent(user_id)
             processed += 1
         return {"processed": processed, "skipped": skipped, "errors": errors}

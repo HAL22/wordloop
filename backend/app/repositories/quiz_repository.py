@@ -7,7 +7,7 @@ from app.models.domain import QuizDocument
 from app.models.enums import QuizType
 from app.repositories.base import BaseRepository
 from app.services.quiz_lanes import is_meaning_type, meaning_preference, quiz_matches_reminder
-from app.utils.firestore import parse_firestore_datetime, utc_now
+from app.utils.firestore import parse_firestore_datetime, to_firestore_datetime, utc_now
 
 
 class QuizRepository(BaseRepository):
@@ -45,6 +45,23 @@ class QuizRepository(BaseRepository):
             created.append(self._to_model(ref.id, payload, word_id))
         await batch.commit()
         return created
+
+    async def delete_for_word(self, user_id: str, word_id: str) -> None:
+        docs = [doc async for doc in self._quizzes_col(user_id, word_id).stream()]
+        for doc in docs:
+            await doc.reference.delete()
+
+    async def update_available_at(
+        self,
+        user_id: str,
+        word_id: str,
+        quiz_id: str,
+        available_at,
+    ) -> None:
+        await self._quizzes_col(user_id, word_id).document(quiz_id).set(
+            {"availableAt": to_firestore_datetime(available_at)},
+            merge=True,
+        )
 
     async def list_for_word(self, user_id: str, word_id: str) -> list[QuizDocument]:
         docs = [doc async for doc in self._quizzes_col(user_id, word_id).stream()]
@@ -92,6 +109,18 @@ class QuizRepository(BaseRepository):
             )
         ]
         candidates.sort(key=lambda quiz: (rank.get(quiz.type, len(order)), quiz.id))
+        if not candidates:
+            leftovers = [
+                quiz
+                for quiz in quizzes
+                if (
+                    not quiz.unlocked
+                    and is_meaning_type(quiz.type)
+                    and (quiz.available_at is None or quiz.available_at <= now)
+                )
+            ]
+            leftovers.sort(key=lambda quiz: (rank.get(quiz.type, len(order)), quiz.id))
+            candidates = leftovers
         if not candidates:
             return quizzes
         chosen = candidates[0]

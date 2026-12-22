@@ -8,6 +8,10 @@ from app.schemas.quizzes import QuizResponse
 from app.schemas.reminders import ReminderResponse
 
 
+class UpdateWordRequest(BaseModel):
+    frequency: ReminderFrequency
+
+
 class CreateWordRequest(BaseModel):
     word: str = Field(..., min_length=1, max_length=128)
     frequency: ReminderFrequency = ReminderFrequency.BALANCED
@@ -29,6 +33,7 @@ class WordResponse(BaseModel):
     word: str
     definition: str | None = None
     pronunciation: str | None = None
+    part_of_speech: str | None = None
     example_usage: str | None = None
     example_usages: list[str] = Field(default_factory=list)
     emotional_association: str | None = None
@@ -45,7 +50,7 @@ class WordResponse(BaseModel):
 
 
 class CreateWordResponse(WordResponse):
-    """Immediate response: definition, pronunciation, and usage examples only."""
+    """Immediate response: definition, pronunciation, part of speech, and usage examples only."""
 
     pass
 
@@ -74,6 +79,7 @@ class WordPreviewResponse(BaseModel):
     word: str
     definition: str | None = None
     pronunciation: str | None = None
+    part_of_speech: str | None = None
     context: str | None = None
     reminder: PreviewReminder
     quizzes: list[PreviewQuiz] = Field(default_factory=list)

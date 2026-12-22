@@ -43,6 +43,23 @@ class ReminderRepository(BaseRepository):
         await batch.commit()
         return created
 
+    async def delete_for_word(self, user_id: str, word_id: str) -> None:
+        docs = [doc async for doc in self._reminders_col(user_id, word_id).stream()]
+        for doc in docs:
+            await doc.reference.delete()
+
+    async def update_scheduled_for(
+        self,
+        user_id: str,
+        word_id: str,
+        reminder_id: str,
+        scheduled_for,
+    ) -> None:
+        await self._reminders_col(user_id, word_id).document(reminder_id).set(
+            {"scheduledFor": to_firestore_datetime(scheduled_for)},
+            merge=True,
+        )
+
     async def list_for_word(self, user_id: str, word_id: str) -> list[ReminderDocument]:
         docs = [doc async for doc in self._reminders_col(user_id, word_id).stream()]
         return [self._to_model(doc.id, doc.to_dict() or {}, word_id) for doc in docs]

@@ -1,7 +1,8 @@
-from datetime import datetime, time, timedelta, timezone
+from datetime import datetime, timezone
 
 from app.repositories.quiz_repository import QuizRepository
 from app.repositories.reminder_repository import ReminderRepository
+from app.repositories.user_repository import UserRepository
 from app.repositories.word_repository import WordRepository
 from app.schemas.reminders import ReminderResponse
 from app.schemas.reviews import TodayReviewItem, TodayReviewsResponse
@@ -9,7 +10,13 @@ from app.schemas.words import WordResponse
 from app.services.quiz_lanes import cloze_is_due, cloze_options, latest_opened_reminder, pick_meaning_quiz
 from app.services.quiz_service import QuizService
 from app.utils.firestore import utc_now
-from app.utils.scheduling import DAILY_CLOZE_CAP, DAILY_MEANING_QUIZ_CAP, DAILY_REMINDER_CAP
+from app.utils.scheduling import (
+    DAILY_CLOZE_CAP,
+    DAILY_MEANING_QUIZ_CAP,
+    DAILY_REMINDER_CAP,
+    local_date,
+    local_day_bounds,
+)
 
 
 class ReviewService:
@@ -18,15 +25,25 @@ class ReviewService:
         reminder_repo: ReminderRepository,
         quiz_repo: QuizRepository,
         word_repo: WordRepository,
+        user_repo: UserRepository | None = None,
     ) -> None:
         self._reminder_repo = reminder_repo
         self._quiz_repo = quiz_repo
         self._word_repo = word_repo
+        self._user_repo = user_repo or UserRepository()
 
-    async def get_today(self, user_id: str) -> TodayReviewsResponse:
+    async def get_today(
+        self,
+        user_id: str,
+        *,
+        timezone_name: str | None = None,
+    ) -> TodayReviewsResponse:
+        if timezone_name is None:
+            profile = await self._user_repo.get(user_id)
+            timezone_name = profile.timezone if profile else "UTC"
         now = utc_now()
-        start = datetime.combine(now.date(), time.min, tzinfo=timezone.utc)
-        end = start + timedelta(days=1)
+        _, end, local = local_day_bounds(timezone_name, now=now)
+        today = local.date()
         words = await self._word_repo.list_words(user_id)
         library = [word.word for word in words if word.word]
         reminders_due: list[tuple[datetime, TodayReviewItem]] = []
@@ -44,18 +61,25 @@ class ReviewService:
             )
             quizzes = await self._quiz_repo.list_for_word(user_id, word.id)
             opened_today = any(
-                reminder.opened and reminder.opened_at and reminder.opened_at.date() == now.date()
+                reminder.opened
+                and reminder.opened_at
+                and local_date(reminder.opened_at, timezone_name) == today
                 for reminder in reminders
             )
             quizzed_today = (
-                word.last_reviewed_at is not None and word.last_reviewed_at.date() == now.date()
+                word.last_reviewed_at is not None
+                and local_date(word.last_reviewed_at, timezone_name) == today
+            )
+            waiting_follow_up = any(
+                quiz.unlocked and not quiz.completed and quiz.available_at and quiz.available_at <= now
+                for quiz in quizzes
             )
             # One moment per word per day: the oldest reminder, then its paired quiz.
             if due_reminders and not opened_today:
                 reminder = due_reminders[0]
                 reminders_due.append((reminder.scheduled_for, self._item(word, reminders=[reminder])))
                 continue
-            if quizzed_today:
+            if quizzed_today and not waiting_follow_up:
                 continue
 
             last_reminder = latest_opened_reminder(reminders)
@@ -68,7 +92,7 @@ class ReviewService:
 
             due_cloze = [
                 quiz for quiz in quizzes
-                if cloze_is_due(quiz, reminders, now)
+                if cloze_is_due(quiz, reminders, now, timezone_name=timezone_name)
             ]
             if due_cloze:
                 due_cloze.sort(key=lambda quiz: quiz.available_at or now)
@@ -81,9 +105,7 @@ class ReviewService:
 
         cloze_ready.sort(key=lambda pair: pair[1].available_at or now)
         for word, quiz in cloze_ready[:DAILY_CLOZE_CAP]:
-            if not quiz.unlocked:
-                await self._quiz_repo.mark_unlocked(user_id, word.id, quiz.id)
-                quiz.unlocked = True
+            quiz.unlocked = True
             response = QuizService.to_response(quiz)
             response.answers = cloze_options(
                 correct=quiz.correct_answer,

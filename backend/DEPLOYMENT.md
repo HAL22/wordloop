@@ -46,15 +46,14 @@ Assign the Cloud Run service account roles:
 
 ## Cloud Scheduler (workers)
 
-Create three HTTP jobs targeting:
+Use `./schedule.sh`. It creates two hourly HTTP jobs:
 
-- `POST https://<service-url>/api/v1/workers/process-reminders`
-- `POST https://<service-url>/api/v1/workers/process-quizzes`
-- `POST https://<service-url>/api/v1/workers/process-recovery`
+- `POST https://<service-url>/api/v1/workers/process-daily` at minute 0
+- `POST https://<service-url>/api/v1/workers/process-recovery` at minute 15
+
+The daily job sends one morning note during the person's chosen morning hour, with a short catch-up window. Recovery prepares fragile words and does not send a push.
 
 Header: `X-Worker-Secret: <WORKER_SECRET>`
-
-Suggested cadence: every 15–30 minutes for reminders/quizzes; hourly for recovery.
 
 ## Local development
 

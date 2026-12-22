@@ -120,11 +120,12 @@ done
 
 After Cloud Run is deployed and you have the service URL:
 
-| Job | Target | Schedule (example) |
-|-----|--------|---------------------|
-| `process-reminders` | `POST /api/v1/workers/process-reminders` | `*/15 * * * *` |
-| `process-quizzes` | `POST /api/v1/workers/process-quizzes` | `*/15 * * * *` |
-| `process-recovery` | `POST /api/v1/workers/process-recovery` | `0 * * * *` |
+| Job | Target | Schedule |
+|-----|--------|----------|
+| `lex-daily-push` | `POST /api/v1/workers/process-daily` | `0 * * * *` |
+| `lex-recovery` | `POST /api/v1/workers/process-recovery` | `15 * * * *` |
+
+Prefer `./schedule.sh`. The daily job sends one morning note in each person's timezone.
 
 Each request needs header:
 

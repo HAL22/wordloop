@@ -27,6 +27,7 @@ class WordRepository(BaseRepository):
             "word": word,
             "definition": None,
             "pronunciation": None,
+            "partOfSpeech": None,
             "exampleUsage": None,
             "emotionalAssociation": None,
             "state": WordState.NEW.value,
@@ -50,7 +51,7 @@ class WordRepository(BaseRepository):
     async def list_words(
         self,
         user_id: str,
-        limit: int = 500,
+        limit: int = 2000,
         *,
         ordered: bool = False,
     ) -> list[WordDocument]:
@@ -59,6 +60,9 @@ class WordRepository(BaseRepository):
         query = col.order_by("createdAt", direction="DESCENDING").limit(limit) if ordered else col.limit(limit)
         docs = [doc async for doc in query.stream()]
         return [self._to_model(doc.id, doc.to_dict() or {}) for doc in docs]
+
+    async def delete(self, user_id: str, word_id: str) -> None:
+        await self._words_col(user_id).document(word_id).delete()
 
     async def update(self, user_id: str, word_id: str, fields: dict[str, Any]) -> WordDocument:
         ref = self._words_col(user_id).document(word_id)
@@ -88,6 +92,7 @@ class WordRepository(BaseRepository):
             word=data.get("word", ""),
             definition=data.get("definition"),
             pronunciation=data.get("pronunciation"),
+            part_of_speech=data.get("partOfSpeech"),
             example_usage=data.get("exampleUsage"),
             emotional_association=data.get("emotionalAssociation"),
             state=state,
